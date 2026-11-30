@@ -114,14 +114,14 @@ public class Localizer {
             [ bl ]   [ -1   1   1 ] [ y ]
             [ br ]   [  1   1  -1 ] [ t ]
          */
-        double dXRelative = slipMultiplierX(netWheelAccel) *
+        double dxRelative = slipMultiplierX(netWheelAccel) *
                 Constants.Localizer.localizeXScale * (
                         Constants.Drive.Coeffs.flX * flSpeed
                         + Constants.Drive.Coeffs.frX * frSpeed
                         + Constants.Drive.Coeffs.blX * blSpeed
                         + Constants.Drive.Coeffs.brX * brSpeed
                 ) / 4;
-        double dYRelative = slipMultiplierY(netWheelAccel) *
+        double dyRelative = slipMultiplierY(netWheelAccel) *
                 Constants.Localizer.localizeYScale * (
                         Constants.Drive.Coeffs.flY * flSpeed
                         + Constants.Drive.Coeffs.frY * frSpeed
@@ -133,11 +133,12 @@ public class Localizer {
             [ cos   -sin ] [ x ] = [ x cos - y sin ]
             [ sin    cos ] [ y ] = [ x sin + y cos ]
          */
+        // -pi/2 because 0heading is now facing east :p
         double heading = gyroscope.getHeading();
-        double cos = Math.cos(heading);
-        double sin = Math.sin(heading);
-        double dX = dXRelative * cos - dYRelative * sin;
-        double dY = dXRelative * sin + dYRelative * cos;
+        double cos = Math.cos(heading - Math.PI / 2);
+        double sin = Math.sin(heading - Math.PI / 2);
+        double dX = dxRelative * cos - dyRelative * sin;
+        double dY = dxRelative * sin + dyRelative * cos;
 
         pose = new Pose(
                 pose.x + dX * deltaT,
@@ -169,6 +170,7 @@ public class Localizer {
      */
     public void resetPose(Pose pose) {
         this.pose = pose;
+        gyroscope.setCurrentHeading(pose.heading);
         initialized = false;
     }
 }

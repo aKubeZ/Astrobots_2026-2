@@ -85,26 +85,26 @@ public class BotContainer {
                 );
 
                 // drivetrain
-//                DriveHeadingPID driveCommand = new DriveHeadingPID(new DriveHPControls(pilot, copilot));
-                Drive driveCommand = new Drive(true,
-                        () -> pilot.getButton(GamepadKeys.Button.BACK) ? 0
-                                : (1 - 0.75 * pilot.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))
-                                * pilot.getLeftX(),
-                        () -> pilot.getButton(GamepadKeys.Button.BACK) ? 0
-                                : (1 - 0.75 * pilot.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))
-                                * pilot.getLeftY(),
-                        () -> pilot.getButton(GamepadKeys.Button.BACK) ? 0
-                                : (1 - 0.75 * pilot.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))
-                                * -pilot.getRightX()
-                );
-                pilot.getGamepadButton(GamepadKeys.Button.BACK).whenReleased(() -> {
+                DriveHeadingPID driveCommand = new DriveHeadingPID(new DriveHPControls(pilot, copilot));
+//                Drive driveCommand = new Drive(true,
+//                        () -> pilot.getButton(GamepadKeys.Button.BACK) ? 0
+//                                : (1 - 0.75 * pilot.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))
+//                                * pilot.getLeftX(),
+//                        () -> pilot.getButton(GamepadKeys.Button.BACK) ? 0
+//                                : (1 - 0.75 * pilot.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))
+//                                * pilot.getLeftY(),
+//                        () -> pilot.getButton(GamepadKeys.Button.BACK) ? 0
+//                                : (1 - 0.75 * pilot.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))
+//                                * -pilot.getRightX()
+//                );
+                copilot.getGamepadButton(GamepadKeys.Button.BACK).whenReleased(() -> {
                     double currentHeading = Math.atan2(
-                            -pilot.getRightY(),
-                            pilot.getRightX()
+                            -copilot.getRightY(),
+                            copilot.getRightX()
                     );
 
                     gyroscope.setCurrentHeading(currentHeading);
-//                    driveCommand.setDesiredHeading(currentHeading);
+                    driveCommand.setDesiredHeading(currentHeading);
                 }); // reset gyro when B is released
                 drivetrain.setDefaultCommand(driveCommand);
 
@@ -163,13 +163,14 @@ public class BotContainer {
      * Configures the commands that run when a button or trigger is pressed.
      */
     private void configBindings() {
+//        verity.knowEverything();
         switch (config) {
             case AUTO:
                 break;
             case TELE: {
-                copilot.getGamepadButton(GamepadKeys.Button.DPAD_UP)
+                pilot.getGamepadButton(GamepadKeys.Button.DPAD_UP)
                         .whenPressed(new InstantCommand(verity::knowEverything));
-                copilot.getGamepadButton(GamepadKeys.Button.DPAD_DOWN)
+                pilot.getGamepadButton(GamepadKeys.Button.DPAD_DOWN)
                         .whenPressed(new InstantCommand(verity::speakCow));
             }
             break;

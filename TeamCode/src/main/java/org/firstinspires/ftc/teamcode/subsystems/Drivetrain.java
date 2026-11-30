@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.Constants;
  */
 public class Drivetrain extends SubsystemBase {
     /**
-     * A data class that stores 4 doubles corresponding to each motor.
+     * A data class that stores 4 pairs of doubles corresponding to each motor.
      */
     public static class DriveState {
         public final double flEncoding;

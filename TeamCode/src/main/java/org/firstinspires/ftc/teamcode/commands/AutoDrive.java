@@ -1,8 +1,10 @@
 package org.firstinspires.ftc.teamcode.commands;
 
 import com.arcrobotics.ftclib.command.CommandBase;
+import com.sun.tools.javac.code.Attribute;
 
 import org.firstinspires.ftc.teamcode.BotContainer;
+import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.autonomous.Localizer;
 import org.firstinspires.ftc.teamcode.autonomous.Path;
 import org.firstinspires.ftc.teamcode.autonomous.PathTracer;
@@ -16,7 +18,6 @@ import org.firstinspires.ftc.teamcode.miscellaneous.Gyroscope;
 public class AutoDrive extends CommandBase {
     private final Localizer localizer = Localizer.getInstance();
     private final Drivetrain drivetrain = Drivetrain.getInstance();
-    private final Gyroscope gyroscope = Gyroscope.getInstance();
     private final PathTracer tracer;
     private final Path path;
     private double previousTimestamp;
@@ -35,9 +36,9 @@ public class AutoDrive extends CommandBase {
     @Override
     public void initialize() {
         Pose startPose = path.at(0);
-        gyroscope.setCurrentHeading(startPose.heading);
         localizer.resetPose(startPose);
         previousTimestamp = BotContainer.timestamp();
+        initialized = false;
     }
 
     @Override
@@ -47,6 +48,7 @@ public class AutoDrive extends CommandBase {
             initialized = true;
             return;
         }
+
         double timestamp = BotContainer.timestamp();
         double deltaT = timestamp - previousTimestamp;
         localizer.update(deltaT);
@@ -60,6 +62,5 @@ public class AutoDrive extends CommandBase {
         // so im moving ts to execute
         // kill me
 //        Constants.AutoConstants.autoEndHeading = gyroscope.getHeading();
-        initialized = false;
     }
 }

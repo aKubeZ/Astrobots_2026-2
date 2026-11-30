@@ -94,14 +94,14 @@ public class DriveHeadingPID extends CommandBase {
         double desiredCos = cosSupplier.getAsDouble();
         double desiredSin = sinSupplier.getAsDouble();
         double desiredTurn = turnSupplier.getAsDouble();
-        double stickDistance = Math.hypot(desiredSin, desiredCos);
+        boolean spinStick = Math.hypot(desiredSin, desiredCos) > 0.8;
         boolean freeHeading = !sustainHeadingSupplier.getAsBoolean();
 
-        if (stickDistance > 0.8)
+        if (spinStick)
             desiredHeading = Math.atan2(desiredSin, desiredCos);
         else if (freeHeading)
             desiredHeading = currentHeading;
-        desiredHeading += turnSupplier.getAsDouble();
+        desiredHeading += desiredTurn;
 
 
         double driveRot = headingPID.update(

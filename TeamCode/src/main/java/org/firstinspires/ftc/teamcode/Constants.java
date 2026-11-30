@@ -44,7 +44,7 @@ public class Constants {
 
     public static class Verity {
         public static double everything = 0.2;
-        public static double cow = 0.6;
+        public static double cow = 0.5;
     }
 
     public static class Drive {
@@ -73,15 +73,15 @@ public class Constants {
     }
 
     public static class Localizer {
-        public final static double freeInchesPerTickFL = 0.0227344490054;
-        public final static double deadInchesPerTickFL = 0.0338107536981;
-        public final static double freeInchesPerTickFR = 0.0237388724036;
-        public final static double deadInchesPerTickFR = 0.0260964117434;
-        public final static double freeInchesPerTickBL = 0.0230215827338;
-        public final static double deadInchesPerTickBL = 0.0247465200206;
-        public final static double freeInchesPerTickBR = 0.0227380388441;
-        public final static double deadInchesPerTickBR = 0.0235140431091;
-        public final static double localizeYScale = 1.23933934177;
-        public final static double localizeXScale = 1.40040903082;
+        public final static double freeInchesPerTickFL = 0.0223371251293;
+        public final static double deadInchesPerTickFL = 0.0591497227357;
+        public final static double freeInchesPerTickFR = 0.0231288146482;
+        public final static double deadInchesPerTickFR = 0.0591497227357;
+        public final static double freeInchesPerTickBL = 0.0230991337825;
+        public final static double deadInchesPerTickBL = 0.0591497227357;
+        public final static double freeInchesPerTickBR = 0.0226130653266;
+        public final static double deadInchesPerTickBR = 0.0591497227357;
+        public final static double localizeYScale = 0.9;
+        public final static double localizeXScale = 0.9;
     }
 }

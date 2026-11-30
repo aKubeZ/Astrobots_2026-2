@@ -50,7 +50,7 @@ public class AutoCommand extends ParallelCommandGroup {
 //            return new Pose(0, 10 * t, 0);
 //        }));
         addCommands(new AutoDrive(t -> {
-            return new Pose(0, 0, t / 5 + 1);
+            return new Pose(0, 0, 1 + t);
         }));
 
         addCommands(
