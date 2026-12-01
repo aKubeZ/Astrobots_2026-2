@@ -6,9 +6,13 @@ package org.firstinspires.ftc.teamcode.autonomous;
  */
 public class Pose extends Point {
     public final double heading;
-    
+
     public Pose(double x, double y, double heading) {
         super(x, y);
         this.heading = heading;
+    }
+
+    public String toString() {
+        return "(" + x + ", " + y + ", " + heading + ")";
     }
 }

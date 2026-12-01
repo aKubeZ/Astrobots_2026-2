@@ -17,6 +17,7 @@ public class Bot extends Robot {
     public enum Config {
         TELE,
         AUTO,
+        AUTO_TEST,
         WHEEL_TEST,
         LOCALIZED_TELE,
         ENCODER_TEST,

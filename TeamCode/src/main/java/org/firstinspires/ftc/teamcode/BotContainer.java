@@ -185,6 +185,8 @@ public class BotContainer {
         switch (config) { // for different autons
             case AUTO:
                 return new AutoCommand();
+            case AUTO_TEST:
+                return new AutoTest();
             default:
                 return new InstantCommand();
         }

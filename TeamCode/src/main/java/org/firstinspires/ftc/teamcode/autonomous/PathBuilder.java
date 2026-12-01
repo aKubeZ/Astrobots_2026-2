@@ -1,11 +1,16 @@
 package org.firstinspires.ftc.teamcode.autonomous;
 
+import org.firstinspires.ftc.teamcode.Constants;
+
+import java.util.ArrayList;
+
 public class PathBuilder {
-    private Path path;
-    private double nextPathStartTime = 0;
+    private final ArrayList<TimedPath> paths = new ArrayList<>();
+    private double accumulatedDuration = 0;
 
     public PathBuilder(double x, double y, double heading) {
-        path = (double time) -> new Pose(x, y, heading);
+        Pose pose = new Pose(x, y, heading);
+        paths.add(new TimedPath((double t) -> pose, 0));
     }
 
     /**
@@ -16,11 +21,14 @@ public class PathBuilder {
      * @return continue building.
      */
     public PathBuilder appendPath(Path path, double duration) {
-        double pathStartTime = nextPathStartTime;
-        Path oldPath = this.path;
-        this.path = (double t) -> (t - pathStartTime < duration) ? oldPath.at(t) : path.at(t - duration);
-        nextPathStartTime += pathStartTime;
+        accumulatedDuration += duration;
+        paths.add(new TimedPath(path, duration));
         return this;
+    }
+
+    private Pose finalPose() {
+        TimedPath endPath = paths.get(paths.size() - 1);
+        return endPath.at(endPath.getDuration());
     }
 
     /**
@@ -29,12 +37,47 @@ public class PathBuilder {
      * @return continue building.
      */
     public PathBuilder stall(double duration) {
-        double pathStartTime = nextPathStartTime;
-        Pose stallPose = path.at(pathStartTime);
+        Pose stallPose = finalPose();
+        appendPath((double t) -> stallPose, duration);
+        return this;
+    }
 
-        Path oldPath = path;
-        path = (double t) -> (t < pathStartTime) ? oldPath.at(t) : stallPose;
-        nextPathStartTime += duration;
+    /**
+     * Stay put and wait for a certain amount of time at a point.
+     * @param duration the amount of time to wait.
+     * @return continue building.
+     */
+    public PathBuilder jump(double x, double y, double heading, double duration) {
+        return jump(new Pose(x, y, heading), duration);
+    }
+
+    /**
+     * Stay put and wait for a certain amount of time at a point.
+     * @param duration the amount of time to wait.
+     * @return continue building.
+     */
+    public PathBuilder jump(Pose pose, double duration) {
+        appendPath((double t) -> pose, duration);
+        return this;
+    }
+
+    /**
+     * Moves linearly
+     * @param dx how much east
+     * @param dy how much north
+     * @param dHeading how much counter-clockwise
+     * @param duration how long
+     * @return continue building
+     */
+    public PathBuilder move(double dx, double dy, double dHeading, double duration) {
+        Pose startPose = finalPose();
+        appendPath(
+                (double t) -> new Pose(
+                        startPose.x + dx * t / duration,
+                        startPose.y + dy * t / duration,
+                        startPose.heading + dHeading * t / duration
+                ), duration
+        );
 
         return this;
     }
@@ -48,37 +91,37 @@ public class PathBuilder {
      * @return continue building.
      */
     public PathBuilder moveTo(double x, double y, double heading, double duration) {
-        double pathStartTime = nextPathStartTime;
-        Pose startPose = path.at(pathStartTime);
+        Pose startPose = finalPose();
+        double startHeading = startPose.heading;
 
-        double offsetHeading;
-        if (heading - startPose.heading > Math.PI) offsetHeading = heading - 2 * Math.PI;
-        else if (heading - startPose.heading < -Math.PI) offsetHeading = heading + 2 * Math.PI;
-        else offsetHeading = heading;
+        // lowk this function p useful
+        double xDifference = x - startPose.x;
+        double yDifference = y - startPose.y;
+        double headingDifference = Constants.boundCyclic(heading - startHeading, -Math.PI);
 
-        Path oldPath = this.path;
-        Path newPath = (double t) -> {
-            double startMultiplier = (duration == 0) ? 0 : (duration - t) / duration;
-            double endMultiplier = (duration == 0) ? 1 : (t - pathStartTime) / duration;
-            return new Pose(
-                    startMultiplier * startPose.x + endMultiplier * x,
-                    startMultiplier * startPose.y + endMultiplier * y,
-                    startMultiplier * startPose.heading + endMultiplier * offsetHeading
-            );
-        };
-
-        this.path = (double t) -> (t < pathStartTime) ? oldPath.at(t) : newPath.at(t);
-        nextPathStartTime += duration;
-
-        return this;
+        return move(xDifference, yDifference, headingDifference, duration);
     }
 
     /**
      * Build the path!
      * @return the path.
      */
-    public Path build() {
-        this.stall(30); // make it stop moving
-        return path;
+    public TimedPath build() {
+        double duration = accumulatedDuration;
+        Pose endPose = finalPose();
+        // make sure the path stops forever at the ending pose
+        jump(endPose, Double.POSITIVE_INFINITY);
+        return new TimedPath((double t) -> {
+            double pathStartTime = 0;
+            for (int i = 0; i < paths.size(); i++) {
+                TimedPath path = paths.get(i);
+                double newPathStartTime = pathStartTime + path.getDuration();
+                if (newPathStartTime > t) return path.at(t - pathStartTime);
+                pathStartTime = newPathStartTime;
+            }
+
+            // this is never getting reached but
+            return endPose;
+        }, duration);
     }
 }
