@@ -17,15 +17,12 @@ import org.firstinspires.ftc.teamcode.autonomous.Pose;
  * Default autonomous command.
  */
 public class AutoCommand extends ParallelCommandGroup {
-    private final Bot.Alliance alliance;
     private double initialTimestamp = -1;
 
     /**
      * Creates the auto command.
-     * @param alliance The alliance of the robot
      */
-    public AutoCommand(Bot.Alliance alliance) {
-        this.alliance = alliance;
+    public AutoCommand() {
         addCommands(new InstantCommand(() -> initialTimestamp = BotContainer.timestamp()));
 
 //        double pi = Math.PI;

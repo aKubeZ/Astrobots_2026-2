@@ -41,7 +41,7 @@ import org.firstinspires.ftc.teamcode.Constants;
  * Manages the controls for the DriveHeadingPID class
  * Using DoubleSuppliers for everything is honestly fun
  */
-public class DriveHPControls {
+public class HybridDriveControls {
     private GamepadEx pilot;
     private GamepadEx copilot;
 
@@ -52,7 +52,7 @@ public class DriveHPControls {
     private boolean gyroscopeCalibrating = false;
     private boolean spinning = false;
 
-    public DriveHPControls(GamepadEx pilot, GamepadEx copilot) {
+    public HybridDriveControls(GamepadEx pilot, GamepadEx copilot) {
         this.pilot = pilot;
         this.copilot = copilot;
     }

@@ -8,8 +8,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.Bot;
 import org.firstinspires.ftc.teamcode.Constants;
 
-@TeleOp(name = "drivetrain test", group = "test")
-public class DrivetrainTest extends CommandOpMode {
+@TeleOp(name = "brake encoder test", group = "test")
+public class BrakeEncoderTest extends CommandOpMode {
     private Robot bot;
 
     @Override
@@ -18,7 +18,8 @@ public class DrivetrainTest extends CommandOpMode {
         Constants.telemetry = telemetry;
         Constants.pilot = new GamepadEx(gamepad1);
         Constants.copilot = new GamepadEx(gamepad2);
+        Constants.Drive.neutralDrivetrain = false;
 
-        bot = new Bot(Bot.OpMode.NONE, Bot.Alliance.BLUE, Bot.Config.DRIVETRAIN_TEST);
+        bot = new Bot(Bot.OpMode.TELEOP, Bot.Config.ENCODER_TEST);
     }
 }

@@ -14,24 +14,20 @@ public class Bot extends Robot {
         TELEOP, AUTO, NONE
     }
 
-    public enum Alliance {
-        BLUE, RED
-    }
-
     public enum Config {
         TELE,
         AUTO,
-        DRIVETRAIN_TEST,
-        LOCALIZATION_TEST,
-        LOCALIZED_DRIVE,
-        ENCODER_DRIVE,
-        CUSTOM, SPIN,
+        WHEEL_TEST,
+        LOCALIZED_TELE,
+        ENCODER_TEST,
+        CUSTOM,
+        SPIN,
     }
 
-    public Bot(OpMode opMode, Alliance alliance, Config config) {
+    public Bot(OpMode opMode, Config config) {
         this.opMode = opMode;
         Constants.logger = new Logger(); // make a new logger
-        container = new BotContainer(alliance, config);
+        container = new BotContainer(config);
 
         switch (opMode) {
             case TELEOP: {

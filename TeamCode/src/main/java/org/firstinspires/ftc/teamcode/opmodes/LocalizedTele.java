@@ -8,8 +8,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.Bot;
 import org.firstinspires.ftc.teamcode.Constants;
 
-@TeleOp(name = "localized drive", group = "test")
-public class LocalizedDrive extends CommandOpMode {
+@TeleOp(name = "localized tele", group = "test")
+public class LocalizedTele extends CommandOpMode {
     private Robot bot;
 
     @Override
@@ -19,6 +19,6 @@ public class LocalizedDrive extends CommandOpMode {
         Constants.pilot = new GamepadEx(gamepad1);
         Constants.copilot = new GamepadEx(gamepad2);
 
-        bot = new Bot(Bot.OpMode.TELEOP, Bot.Alliance.BLUE, Bot.Config.LOCALIZED_DRIVE);
+        bot = new Bot(Bot.OpMode.TELEOP, Bot.Config.LOCALIZED_TELE);
     }
 }

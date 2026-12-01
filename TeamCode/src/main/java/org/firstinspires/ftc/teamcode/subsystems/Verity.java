@@ -1,9 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.arcrobotics.ftclib.command.SubsystemBase;
-import com.arcrobotics.ftclib.hardware.ServoEx;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Constants;
@@ -28,7 +25,7 @@ public class Verity extends SubsystemBase {
     /**
      * Move the servo up.
      */
-    public void knowEverything() {
+    public void up() {
         if (disabled) return;
         servo.setPosition(Constants.Verity.everything);
     }
@@ -36,7 +33,7 @@ public class Verity extends SubsystemBase {
     /**
      * Move the servo down.
      */
-    public void speakCow() {
+    public void down() {
         if (disabled) return;
         servo.setPosition(Constants.Verity.cow);
     }

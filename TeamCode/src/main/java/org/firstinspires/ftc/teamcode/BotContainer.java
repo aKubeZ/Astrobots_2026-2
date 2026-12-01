@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.autonomous.Localizer;
 import org.firstinspires.ftc.teamcode.autonomous.Pose;
 import org.firstinspires.ftc.teamcode.commands.Logger;
 
-import org.firstinspires.ftc.teamcode.miscellaneous.DriveHPControls;
+import org.firstinspires.ftc.teamcode.miscellaneous.HybridDriveControls;
 import org.firstinspires.ftc.teamcode.miscellaneous.Gyroscope;
 import org.firstinspires.ftc.teamcode.subsystems.*;
 import org.firstinspires.ftc.teamcode.commands.*;
@@ -19,8 +19,8 @@ public class BotContainer {
     private static final ElapsedTime stopwatch = new ElapsedTime();
 
     /**
-     * Returns the current timestamp.
-     * @return the current timestamp.
+     * Returns the current timestamp in seconds relative
+     * to when the bot was first started.
      */
     public static double timestamp() { return stopwatch.seconds(); }
 
@@ -38,12 +38,10 @@ public class BotContainer {
     private final Gyroscope gyroscope = Gyroscope.getInstance();
 
     // others
-    private final Bot.Alliance alliance;
     private final Bot.Config config;
-    private Localizer localizer;
+    private final Localizer localizer = Localizer.getInstance();
 
-    public BotContainer(Bot.Alliance alliance, Bot.Config config) {
-        this.alliance = alliance;
+    public BotContainer(Bot.Config config) {
         this.config = config;
         logger.schedule();
         setDefaultCommands();
@@ -54,7 +52,7 @@ public class BotContainer {
 
     /**
      * Sets the commands that are run by default
-     * when no other command is running.
+     * for a subsystem when no other command is running.
      */
     private void setDefaultCommands() {
         logger.addEntry("elapsed time", BotContainer::timestamp);
@@ -62,17 +60,12 @@ public class BotContainer {
 
         switch (config) {
             case AUTO: {
-                localizer = org.firstinspires.ftc.teamcode.autonomous.Localizer.getInstance();
                 logger.addEntry("x", () -> localizer.getPose().x);
                 logger.addEntry("y", () -> localizer.getPose().y);
                 logger.addEntry("h", () -> localizer.getPose().heading);
             } break;
-            case LOCALIZED_DRIVE: {
-                org.firstinspires.ftc.teamcode.autonomous.Localizer.getInstance(); // create localizer instance first (if not made already)
+            case LOCALIZED_TELE: {
                 new TestLocalizer().schedule(); // actually yk localize
-            } // overflow!
-            case LOCALIZATION_TEST: {
-                localizer = org.firstinspires.ftc.teamcode.autonomous.Localizer.getInstance();
                 logger.addEntry("x", () -> localizer.getPose().x);
                 logger.addEntry("y", () -> localizer.getPose().y);
                 logger.addEntry("h", () -> localizer.getPose().heading);
@@ -85,18 +78,20 @@ public class BotContainer {
                 );
 
                 // drivetrain
-                DriveHeadingPID driveCommand = new DriveHeadingPID(new DriveHPControls(pilot, copilot));
-//                Drive driveCommand = new Drive(true,
-//                        () -> pilot.getButton(GamepadKeys.Button.BACK) ? 0
-//                                : (1 - 0.75 * pilot.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))
-//                                * pilot.getLeftX(),
-//                        () -> pilot.getButton(GamepadKeys.Button.BACK) ? 0
-//                                : (1 - 0.75 * pilot.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))
-//                                * pilot.getLeftY(),
-//                        () -> pilot.getButton(GamepadKeys.Button.BACK) ? 0
-//                                : (1 - 0.75 * pilot.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))
-//                                * -pilot.getRightX()
-//                );
+                HybridDrive driveCommand = new HybridDrive(new HybridDriveControls(pilot, copilot));
+                /*
+                Drive driveCommand = new Drive(true,
+                        () -> pilot.getButton(GamepadKeys.Button.BACK) ? 0
+                                : (1 - 0.75 * pilot.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))
+                                * pilot.getLeftX(),
+                        () -> pilot.getButton(GamepadKeys.Button.BACK) ? 0
+                                : (1 - 0.75 * pilot.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))
+                                * pilot.getLeftY(),
+                        () -> pilot.getButton(GamepadKeys.Button.BACK) ? 0
+                                : (1 - 0.75 * pilot.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))
+                                * -pilot.getRightX()
+                );
+                 */
                 copilot.getGamepadButton(GamepadKeys.Button.BACK).whenReleased(() -> {
                     double currentHeading = Math.atan2(
                             -copilot.getRightY(),
@@ -130,7 +125,7 @@ public class BotContainer {
                 // logger
                 logger.addEntry("shooter rpm", shooter::getRPM);
             } break;
-            case DRIVETRAIN_TEST: {
+            case WHEEL_TEST: {
                 drivetrain.setDefaultCommand(new TestDrive(
                         () -> (pilot.getGamepadButton(GamepadKeys.Button.Y).get() ? 1 : 0)
                                 - (pilot.getGamepadButton(GamepadKeys.Button.DPAD_UP).get() ? 1 : 0),
@@ -145,7 +140,7 @@ public class BotContainer {
                 // X Y A B will correspond to positive rotation of the FL FR BL BR motors
                 // UP RIGHT LEFT DOWN will correspond to the negative rotation of the FL FR BL BR motors
             } break;
-            case ENCODER_DRIVE: {
+            case ENCODER_TEST: {
                 logger.addEntry("fl", () -> drivetrain.getDriveState().flEncoding);
                 logger.addEntry("fr", () -> drivetrain.getDriveState().frEncoding);
                 logger.addEntry("bl", () -> drivetrain.getDriveState().blEncoding);
@@ -159,23 +154,19 @@ public class BotContainer {
             } break;
         }
     }
+
     /**
      * Configures the commands that run when a button or trigger is pressed.
      */
     private void configBindings() {
-//        verity.knowEverything();
         switch (config) {
-            case AUTO:
-                break;
             case TELE: {
                 pilot.getGamepadButton(GamepadKeys.Button.DPAD_UP)
-                        .whenPressed(new InstantCommand(verity::knowEverything));
+                        .whenPressed(new InstantCommand(verity::up));
                 pilot.getGamepadButton(GamepadKeys.Button.DPAD_DOWN)
-                        .whenPressed(new InstantCommand(verity::speakCow));
-            }
-            break;
-            case LOCALIZATION_TEST: // overflow!
-            case LOCALIZED_DRIVE: {
+                        .whenPressed(new InstantCommand(verity::down));
+            } break;
+            case LOCALIZED_TELE: {
                 pilot.getGamepadButton(GamepadKeys.Button.B).whenActive(
                         () -> gyroscope.setCurrentHeading(0)
                 );
@@ -183,24 +174,19 @@ public class BotContainer {
                 pilot.getGamepadButton(GamepadKeys.Button.A).whenActive(
                         () -> localizer.resetPose(new Pose(0, 0, 0))
                 );
-            }
-            break;
-            case DRIVETRAIN_TEST: {
-
             } break;
         }
     }
 
     /**
      * Returns the auto command.
-     * @return the autonomous command to be used
      */
     public Command getAutonomousCommand() {
-        switch (config) {
-            case AUTO: return new AutoCommand(alliance);
-            case LOCALIZATION_TEST: return new TestLocalizer();
+        switch (config) { // for different autons
+            case AUTO:
+                return new AutoCommand();
+            default:
+                return new InstantCommand();
         }
-
-        return new InstantCommand(); // do nothing
     }
 }

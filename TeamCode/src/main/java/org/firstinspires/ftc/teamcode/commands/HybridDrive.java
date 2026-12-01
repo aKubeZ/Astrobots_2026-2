@@ -4,7 +4,7 @@ import com.arcrobotics.ftclib.command.CommandBase;
 
 import org.firstinspires.ftc.teamcode.BotContainer;
 import org.firstinspires.ftc.teamcode.Constants;
-import org.firstinspires.ftc.teamcode.miscellaneous.DriveHPControls;
+import org.firstinspires.ftc.teamcode.miscellaneous.HybridDriveControls;
 import org.firstinspires.ftc.teamcode.pid.PIDController;
 import org.firstinspires.ftc.teamcode.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.miscellaneous.Gyroscope;
@@ -14,9 +14,9 @@ import java.util.function.DoubleSupplier;
 
 /**
  * A command that drives the robot using double suppliers
- * as inputs.
+ * as inputs and like does stuff.
  */
-public class DriveHeadingPID extends CommandBase {
+public class HybridDrive extends CommandBase {
     private final Drivetrain drivetrain = Drivetrain.getInstance();
     private final Gyroscope gyroscope = Gyroscope.getInstance();
     private final DoubleSupplier xSupplier;
@@ -29,13 +29,13 @@ public class DriveHeadingPID extends CommandBase {
     private final PIDController headingPID = new PIDController(Constants.Drive.headingPID, true);
     private double previousTimestamp = -1;
     private double desiredHeading = 0;
-    private Logger logger = Constants.logger;
-    private DriveHPControls controls;
+    private final Logger logger = Constants.logger;
+    private HybridDriveControls controls;
 
     /**
      *
      */
-    public DriveHeadingPID(DriveHPControls controls) {
+    public HybridDrive(HybridDriveControls controls) {
         this(controls::x, controls::y, controls::cos, controls::sin, controls::turn, controls::sustainHeading);
         this.controls = controls;
         updateControls = controls::update;
@@ -50,7 +50,7 @@ public class DriveHeadingPID extends CommandBase {
      * @param turnSupplier directly modifies the desired heading
      * @param sustainHeadingSupplier if false then the desired heading becomes the current heading
      */
-    public DriveHeadingPID(
+    public HybridDrive(
             DoubleSupplier xSupplier,
             DoubleSupplier ySupplier,
             DoubleSupplier cosSupplier,
