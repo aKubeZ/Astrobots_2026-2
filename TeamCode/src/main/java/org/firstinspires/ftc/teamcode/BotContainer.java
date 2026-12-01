@@ -96,7 +96,7 @@ public class BotContainer {
                     double currentHeading = Math.atan2(
                             -copilot.getRightY(),
                             copilot.getRightX()
-                    );
+                    ) - Math.PI / 2; // 0 now means facing forwards so
 
                     gyroscope.setCurrentHeading(currentHeading);
                     driveCommand.setDesiredHeading(currentHeading);

@@ -133,10 +133,9 @@ public class Localizer {
             [ cos   -sin ] [ x ] = [ x cos - y sin ]
             [ sin    cos ] [ y ] = [ x sin + y cos ]
          */
-        // -pi/2 because 0heading is now facing east :p
         double heading = gyroscope.getHeading();
-        double cos = Math.cos(heading - Math.PI / 2);
-        double sin = Math.sin(heading - Math.PI / 2);
+        double cos = Math.cos(heading);
+        double sin = Math.sin(heading);
         double dX = dxRelative * cos - dyRelative * sin;
         double dY = dxRelative * sin + dyRelative * cos;
 

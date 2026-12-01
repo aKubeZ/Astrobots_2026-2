@@ -12,7 +12,6 @@ public class Constants {
     public static Telemetry telemetry = null;
     public static GamepadEx pilot = null;
     public static GamepadEx copilot = null;
-    public static double gyroscopeOffset = Math.PI;
     public static double shooterRPM = 1420; // wha the ffff is a feed
     public static PIDData shooterPID = new PIDData(0.01, 0, 0);
     public static double intakePower = -1;
@@ -23,14 +22,8 @@ public class Constants {
      * also literally where else am i meant to put this
      */
     public static double boundCyclic(double angle, double boundStart) {
-        // im too lazy to find out how to implement this
-        // so im lit gonna do exactly what the javadoc comment says lmao
-        // i mean this cant be thatt inefficient
-        while (angle < boundStart)
-            angle += 2 * Math.PI;
-        while (angle >= boundStart + 2 * Math.PI)
-            angle -= 2 * Math.PI;
-        return angle;
+        double difference = Math.floor((angle - boundStart) / (2 * Math.PI));
+        return angle - difference * 2 * Math.PI; // this works somehow
     }
 
 

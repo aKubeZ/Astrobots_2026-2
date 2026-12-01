@@ -7,6 +7,8 @@ import org.firstinspires.ftc.teamcode.Constants;
 
 /**
  * Gyroscope.
+ * By standard, a heading of 0 should mean the robot is facing forwards,
+ * and an increase in heading (except when it wraps)
  */
 public class Gyroscope {
     private static Gyroscope instance = null;
@@ -35,21 +37,19 @@ public class Gyroscope {
 
     /**
      * Returns the heading of the gyroscope, offset with the set value.
-     * @return gyroscope heading
+     * By standard, a heading of 0 should mean the robot is facing forwards,
+     * and an increase in heading (except when it wraps)
+     * @return heading
      */
     public double getHeading() {
-        return getRawHeading() - headingOrigin;
+        return Constants.boundCyclic(getRawHeading() - headingOrigin, 0);
     }
 
     /**
      * Returns the reading of the gyroscope.
-     * @return gyroscope heading
+     * @return gyroscope reading
      */
     public double getRawHeading() {
-        return Constants.boundCyclic(
-                gyro.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS)
-                        - Constants.gyroscopeOffset,
-                -Math.PI
-        );
+        return gyro.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
     }
 }
