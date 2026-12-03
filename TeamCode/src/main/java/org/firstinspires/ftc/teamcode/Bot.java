@@ -14,6 +14,10 @@ public class Bot extends Robot {
         TELEOP, AUTO, NONE
     }
 
+    /**
+     * Configs should almost be 1 to 1 with the op modes except for
+     * certain configurations set via Constants (like neutral drivetrain).
+     */
     public enum Config {
         TELE,
         AUTO,

@@ -42,7 +42,7 @@ public class Gyroscope {
      * @return heading
      */
     public double getHeading() {
-        return Constants.boundCyclic(getRawHeading() - headingOrigin, 0);
+        return Constants.boundCyclic(getRawHeading() - headingOrigin, -Math.PI);
     }
 
     /**

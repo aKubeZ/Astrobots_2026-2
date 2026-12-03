@@ -42,9 +42,11 @@ public class HybridDrive extends CommandBase {
         controls.setResetGyroscope(() -> {
             setDesiredHeading(gyroscope.getHeading());
         });
-//        logger.addEntry("dH", () -> desiredHeading);
-//        logger.addEntry("h", () -> gyroscope.getHeading());
-//        logger.addEntry("r", () -> rot);
+        logger.addEntry("desired heading", () -> desiredHeading);
+        logger.addEntry("heading", () -> gyroscope.getHeading());
+        logger.addEntry("drive x", () -> x);
+        logger.addEntry("drive y", () -> y);
+        logger.addEntry("drive rot", () -> rot);
     }
 
     /**
@@ -106,7 +108,7 @@ public class HybridDrive extends CommandBase {
         if (spinStick)
             desiredHeading = Math.atan2(desiredSin, desiredCos);
         else if (desiredTurn != 0)
-            desiredHeading += desiredTurn;
+            desiredHeading = Constants.boundCyclic(desiredHeading + desiredTurn, -Math.PI);
         else if (freeHeading)
             desiredHeading = currentHeading;
 

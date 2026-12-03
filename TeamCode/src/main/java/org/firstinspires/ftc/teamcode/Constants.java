@@ -44,6 +44,7 @@ public class Constants {
         public static boolean neutralDrivetrain = false;
         public final static double driveMax = 0.7;
         public static PIDData xyPID = new PIDData(0.2, 0, 0);
+
         // a bang bang would be fine for this but im lazy
         public static PIDData headingPID = new PIDData(0.67, 0, 0);
         public static double teleStartHeading = Math.PI / 2;

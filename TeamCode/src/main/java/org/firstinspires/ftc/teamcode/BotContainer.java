@@ -138,12 +138,6 @@ public class BotContainer {
      */
     private void configBindings() {
         switch (config) {
-            case TELE: {
-                pilot.getGamepadButton(GamepadKeys.Button.DPAD_UP)
-                        .whenPressed(new InstantCommand(verity::up));
-                pilot.getGamepadButton(GamepadKeys.Button.DPAD_DOWN)
-                        .whenPressed(new InstantCommand(verity::down));
-            } break;
             case LOCALIZED_TELE: {
                 pilot.getGamepadButton(GamepadKeys.Button.B).whenActive(
                         () -> gyroscope.setCurrentHeading(0)
@@ -152,6 +146,12 @@ public class BotContainer {
                 pilot.getGamepadButton(GamepadKeys.Button.A).whenActive(
                         () -> localizer.resetPose(new Pose(0, 0, 0))
                 );
+            } // overflow!
+            case TELE: {
+                pilot.getGamepadButton(GamepadKeys.Button.DPAD_UP)
+                        .whenPressed(new InstantCommand(verity::up));
+                pilot.getGamepadButton(GamepadKeys.Button.DPAD_DOWN)
+                        .whenPressed(new InstantCommand(verity::down));
             } break;
         }
     }
