@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.pid;
 
+import org.firstinspires.ftc.teamcode.Constants;
+
 /**
  * A PID controller to control a machine's input based on
  * its output and a desired output.
@@ -38,10 +40,7 @@ public class PIDController {
      */
     public double update(double desiredOutput, double output, double deltaT) {
         double error = desiredOutput - output;
-        if (cyclic) {
-            if (error > Math.PI) error -= 2 * Math.PI;
-            else if (error < -Math.PI) error += 2 * Math.PI;
-        }
+        if (cyclic) error = Constants.boundCyclic(error, -Math.PI);
 
         if (!initialized) {
             previousError = error;

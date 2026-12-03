@@ -39,6 +39,12 @@ public class HybridDrive extends CommandBase {
         this(controls::x, controls::y, controls::cos, controls::sin, controls::turn, controls::sustainHeading);
         this.controls = controls;
         updateControls = controls::update;
+        controls.setResetGyroscope(() -> {
+            setDesiredHeading(gyroscope.getHeading());
+        });
+//        logger.addEntry("dH", () -> desiredHeading);
+//        logger.addEntry("h", () -> gyroscope.getHeading());
+//        logger.addEntry("r", () -> rot);
     }
 
     /**
@@ -99,12 +105,12 @@ public class HybridDrive extends CommandBase {
 
         if (spinStick)
             desiredHeading = Math.atan2(desiredSin, desiredCos);
+        else if (desiredTurn != 0)
+            desiredHeading += desiredTurn;
         else if (freeHeading)
             desiredHeading = currentHeading;
-        desiredHeading += desiredTurn;
 
-
-        double driveRot = headingPID.update(
+        double driveRot = 0 * headingPID.update(
                 desiredHeading,
                 currentHeading,
                 deltaT

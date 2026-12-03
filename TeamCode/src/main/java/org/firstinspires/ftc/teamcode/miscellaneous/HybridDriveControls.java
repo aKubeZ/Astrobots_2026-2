@@ -4,6 +4,7 @@ import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.arcrobotics.ftclib.gamepad.GamepadKeys;
 import org.firstinspires.ftc.teamcode.BotContainer;
 import org.firstinspires.ftc.teamcode.Constants;
+import org.firstinspires.ftc.teamcode.commands.HybridDrive;
 
 /*
  * Drive controls:
@@ -51,10 +52,30 @@ public class HybridDriveControls {
     private double movementScale = 0;
     private boolean gyroscopeCalibrating = false;
     private boolean spinning = false;
+    private Runnable resetGyroscope;
 
     public HybridDriveControls(GamepadEx pilot, GamepadEx copilot) {
         this.pilot = pilot;
         this.copilot = copilot;
+    }
+
+    /**
+     * Sets the runnable called when the gyroscope is reset.
+     * Only run this once.
+     * THIS IS SO STUPID WHY AM I DOING THIS
+     * @param runnable
+     */
+    public void setResetGyroscope(Runnable runnable) {
+        this.resetGyroscope = runnable;
+        copilot.getGamepadButton(GamepadKeys.Button.BACK).whenReleased(() -> {
+            double currentHeading = Math.atan2(
+                    -copilot.getRightY(),
+                    copilot.getRightX()
+            ) - Math.PI / 2; // 0 now means facing forwards so
+
+            Gyroscope.getInstance().setCurrentHeading(currentHeading);
+            resetGyroscope.run();
+        }); // reset gyro when B is released
     }
 
     /**

@@ -79,28 +79,6 @@ public class BotContainer {
 
                 // drivetrain
                 HybridDrive driveCommand = new HybridDrive(new HybridDriveControls(pilot, copilot));
-                /*
-                Drive driveCommand = new Drive(true,
-                        () -> pilot.getButton(GamepadKeys.Button.BACK) ? 0
-                                : (1 - 0.75 * pilot.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))
-                                * pilot.getLeftX(),
-                        () -> pilot.getButton(GamepadKeys.Button.BACK) ? 0
-                                : (1 - 0.75 * pilot.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))
-                                * pilot.getLeftY(),
-                        () -> pilot.getButton(GamepadKeys.Button.BACK) ? 0
-                                : (1 - 0.75 * pilot.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER))
-                                * -pilot.getRightX()
-                );
-                 */
-                copilot.getGamepadButton(GamepadKeys.Button.BACK).whenReleased(() -> {
-                    double currentHeading = Math.atan2(
-                            -copilot.getRightY(),
-                            copilot.getRightX()
-                    ) - Math.PI / 2; // 0 now means facing forwards so
-
-                    gyroscope.setCurrentHeading(currentHeading);
-                    driveCommand.setDesiredHeading(currentHeading);
-                }); // reset gyro when B is released
                 drivetrain.setDefaultCommand(driveCommand);
 
                 // intake
