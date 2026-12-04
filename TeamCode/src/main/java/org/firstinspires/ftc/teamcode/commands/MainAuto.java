@@ -1,28 +1,22 @@
 package org.firstinspires.ftc.teamcode.commands;
 
-import com.arcrobotics.ftclib.command.CommandBase;
 import com.arcrobotics.ftclib.command.InstantCommand;
 import com.arcrobotics.ftclib.command.ParallelCommandGroup;
-import com.arcrobotics.ftclib.command.RunCommand;
-import com.arcrobotics.ftclib.command.WaitCommand;
 
-import org.firstinspires.ftc.teamcode.Bot;
 import org.firstinspires.ftc.teamcode.BotContainer;
 import org.firstinspires.ftc.teamcode.Constants;
-import org.firstinspires.ftc.teamcode.autonomous.Path;
-import org.firstinspires.ftc.teamcode.autonomous.PathBuilder;
 import org.firstinspires.ftc.teamcode.autonomous.Pose;
 
 /**
  * Default autonomous command.
  */
-public class AutoCommand extends ParallelCommandGroup {
+public class MainAuto extends ParallelCommandGroup {
     private double initialTimestamp = -1;
 
     /**
      * Creates the auto command.
      */
-    public AutoCommand() {
+    public MainAuto() {
         addCommands(new InstantCommand(() -> initialTimestamp = BotContainer.timestamp()));
 
 //        double pi = Math.PI;

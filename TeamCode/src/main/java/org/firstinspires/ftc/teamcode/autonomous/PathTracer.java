@@ -61,8 +61,6 @@ public class PathTracer {
         double deltaT = timestamp - previousTimestamp;
         double driveX = xPID.update(desiredPose.x, localizer.get().x, deltaT);
         double driveY = yPID.update(desiredPose.y, localizer.get().y, deltaT);
-//        driveX = 0;
-//        driveY = 0;
         double driveRot = headingPID.update(desiredPose.heading, localizer.get().heading, deltaT);
         drivetrain.driveFieldAuto(driveX, driveY, driveRot, localizer.get().heading);
 

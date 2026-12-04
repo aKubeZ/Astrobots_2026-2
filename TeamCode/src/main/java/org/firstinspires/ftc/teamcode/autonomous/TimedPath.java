@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.autonomous;
 
+/**
+ * A path with a duration attached to it.
+ */
 public class TimedPath implements Path {
     private double duration = 0;
     private final Path path;

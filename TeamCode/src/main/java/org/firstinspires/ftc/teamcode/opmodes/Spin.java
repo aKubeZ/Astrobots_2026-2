@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.Bot;
 import org.firstinspires.ftc.teamcode.Constants;
 
-@TeleOp(name = "spin el robot")
+@TeleOp(name = "spin el robot", group = "what")
 public class Spin extends CommandOpMode {
     private Robot bot;
 

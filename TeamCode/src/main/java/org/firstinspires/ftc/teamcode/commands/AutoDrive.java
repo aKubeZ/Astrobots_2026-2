@@ -21,7 +21,6 @@ public class AutoDrive extends CommandBase {
     private final PathTracer tracer;
     private final Path path;
     private double previousTimestamp;
-    private boolean initialized = false;
 
     /**
      * Create an AutoDrive command given a path.
@@ -35,20 +34,14 @@ public class AutoDrive extends CommandBase {
 
     @Override
     public void initialize() {
+        tracer.resetTimeOffset();
         Pose startPose = path.at(0);
         localizer.resetPose(startPose);
         previousTimestamp = BotContainer.timestamp();
-        initialized = false;
     }
 
     @Override
     public void execute() {
-        if (!initialized) {
-            tracer.resetTimeOffset();
-            initialized = true;
-            return;
-        }
-
         double timestamp = BotContainer.timestamp();
         double deltaT = timestamp - previousTimestamp;
         localizer.update(deltaT);

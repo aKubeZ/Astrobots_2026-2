@@ -38,8 +38,7 @@ public class PathBuilder {
      */
     public PathBuilder stall(double duration) {
         Pose stallPose = finalPose();
-        appendPath((double t) -> stallPose, duration);
-        return this;
+        return appendPath((double t) -> stallPose, duration);
     }
 
     /**
@@ -57,8 +56,7 @@ public class PathBuilder {
      * @return continue building.
      */
     public PathBuilder jump(Pose pose, double duration) {
-        appendPath((double t) -> pose, duration);
-        return this;
+        return appendPath((double t) -> pose, duration);
     }
 
     /**
@@ -71,15 +69,13 @@ public class PathBuilder {
      */
     public PathBuilder move(double dx, double dy, double dHeading, double duration) {
         Pose startPose = finalPose();
-        appendPath(
+         return appendPath(
                 (double t) -> new Pose(
                         startPose.x + dx * t / duration,
                         startPose.y + dy * t / duration,
                         startPose.heading + dHeading * t / duration
                 ), duration
         );
-
-        return this;
     }
 
     /**
