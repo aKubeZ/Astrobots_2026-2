@@ -29,15 +29,14 @@ public class Constants {
 
     public static class Subsystems {
         public static boolean drivetrain = true;
-        public static boolean indexer = false;
         public static boolean intake = true;
         public static boolean verity = true;
         public static boolean shooter = false;
     }
 
     public static class Verity {
-        public static double everything = 0.2;
-        public static double cow = 0.5;
+        public static double up = 0.3;
+        public static double down = 0.6;
     }
 
     public static class Drive {
@@ -48,7 +47,7 @@ public class Constants {
         // a bang bang would be fine for this but im lazy
         public static PIDData headingPID = new PIDData(0.67, 0, 0);
         public static double teleStartHeading = Math.PI / 2;
-        public static double turnSpeed = 2;
+        public static double turnSpeed = 6;
 
         public static class Coeffs {
             public static double flY = -1;
@@ -75,7 +74,7 @@ public class Constants {
         public final static double deadInchesPerTickBL = 0.0591497227357;
         public final static double freeInchesPerTickBR = 0.0226130653266;
         public final static double deadInchesPerTickBR = 0.0591497227357;
-        public final static double localizeYScale = 0.9;
-        public final static double localizeXScale = 0.9;
+        public final static double localizeYScale = 0.972972972972;
+        public final static double localizeXScale = 0.944262295082;
     }
 }

@@ -4,7 +4,6 @@ import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.arcrobotics.ftclib.gamepad.GamepadKeys;
 import org.firstinspires.ftc.teamcode.BotContainer;
 import org.firstinspires.ftc.teamcode.Constants;
-import org.firstinspires.ftc.teamcode.commands.HybridDrive;
 
 /*
  * Drive controls:
@@ -43,8 +42,8 @@ import org.firstinspires.ftc.teamcode.commands.HybridDrive;
  * Using DoubleSuppliers for everything is honestly fun
  */
 public class HybridDriveControls {
-    private GamepadEx pilot;
-    private GamepadEx copilot;
+    private final GamepadEx pilot;
+    private final GamepadEx copilot;
 
     private double previousTimestamp;
     private double deltaT = 0;
@@ -52,21 +51,11 @@ public class HybridDriveControls {
     private double movementScale = 0;
     private boolean gyroscopeCalibrating = false;
     private boolean spinning = false;
-    private Runnable resetGyroscope;
 
     public HybridDriveControls(GamepadEx pilot, GamepadEx copilot) {
         this.pilot = pilot;
         this.copilot = copilot;
-    }
 
-    /**
-     * Sets the runnable called when the gyroscope is reset.
-     * Only run this once.
-     * THIS IS SO STUPID WHY AM I DOING THIS
-     * @param runnable
-     */
-    public void setResetGyroscope(Runnable runnable) {
-        this.resetGyroscope = runnable;
         copilot.getGamepadButton(GamepadKeys.Button.BACK).whenReleased(() -> {
             double currentHeading = Math.atan2(
                     -copilot.getRightY(),
@@ -74,7 +63,6 @@ public class HybridDriveControls {
             ) - Math.PI / 2; // 0 now means facing forwards so
 
             Gyroscope.getInstance().setCurrentHeading(currentHeading);
-            resetGyroscope.run();
         }); // reset gyro when B is released
     }
 
@@ -125,7 +113,8 @@ public class HybridDriveControls {
     }
 
     public boolean sustainHeading() {
-        if (gyroscopeCalibrating) return false;
-        return !pilot.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER).get();
+        if (spinning || gyroscopeCalibrating) return false;
+        // spinning because i think we want the robot to stop spinning when we stop our stick
+        return !pilot.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).get();
     }
 }

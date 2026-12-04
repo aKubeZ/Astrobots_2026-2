@@ -29,7 +29,6 @@ public class HybridDrive extends CommandBase {
     private final PIDController headingPID = new PIDController(Constants.Drive.headingPID, true);
     private double previousTimestamp = -1;
     private double desiredHeading = 0;
-    private final Logger logger = Constants.logger;
     private HybridDriveControls controls;
 
     /**
@@ -39,14 +38,7 @@ public class HybridDrive extends CommandBase {
         this(controls::x, controls::y, controls::cos, controls::sin, controls::turn, controls::sustainHeading);
         this.controls = controls;
         updateControls = controls::update;
-        controls.setResetGyroscope(() -> {
-            setDesiredHeading(gyroscope.getHeading());
-        });
-        logger.addEntry("desired heading", () -> desiredHeading);
-        logger.addEntry("heading", () -> gyroscope.getHeading());
-        logger.addEntry("drive x", () -> x);
-        logger.addEntry("drive y", () -> y);
-        logger.addEntry("drive rot", () -> rot);
+        gyroscope.setCalibrationListener(() -> setDesiredHeading(gyroscope.getHeading()));
     }
 
     /**
@@ -105,14 +97,14 @@ public class HybridDrive extends CommandBase {
         boolean spinStick = Math.hypot(desiredSin, desiredCos) > 0.8;
         boolean freeHeading = !sustainHeadingSupplier.getAsBoolean();
 
-        if (spinStick)
-            desiredHeading = Math.atan2(desiredSin, desiredCos);
+        if (spinStick) // - PI/2 because atan2(0, 1) = 0 but like it should be -PI/2 because (0,1) is east.
+            desiredHeading = Math.atan2(desiredSin, desiredCos) - Math.PI / 2;
         else if (desiredTurn != 0)
             desiredHeading = Constants.boundCyclic(desiredHeading + desiredTurn, -Math.PI);
         else if (freeHeading)
             desiredHeading = currentHeading;
 
-        double driveRot = 0 * headingPID.update(
+        double driveRot = headingPID.update(
                 desiredHeading,
                 currentHeading,
                 deltaT

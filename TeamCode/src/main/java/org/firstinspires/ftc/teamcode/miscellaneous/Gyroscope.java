@@ -25,7 +25,11 @@ public class Gyroscope {
 
     private final IMU gyro;
     private double headingOrigin = 0;
-    private Gyroscope() { gyro = Constants.hardwareMap.get(IMU.class, "imu"); }
+    private Runnable calibrationListener = () -> {};
+
+    private Gyroscope() {
+        gyro = Constants.hardwareMap.get(IMU.class, "imu");
+    }
 
     /**
      * Sets the heading origin to be such that getHeading()
@@ -33,6 +37,17 @@ public class Gyroscope {
      */
     public void setCurrentHeading(double heading) {
         headingOrigin = getRawHeading() - heading;
+        calibrationListener.run();
+    }
+
+    /**
+     * This sets the runnable that runs every time setCurrentHeading is called after
+     * the heading is set. This is used to reset HybridDrive's desired heading when
+     * the gyroscope offset changes.
+     * @param runnable the runnable that runs when the heading offset changes.
+     */
+    public void setCalibrationListener(Runnable runnable) {
+        calibrationListener = runnable;
     }
 
     /**

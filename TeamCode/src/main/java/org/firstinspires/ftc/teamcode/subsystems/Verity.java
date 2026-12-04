@@ -27,7 +27,7 @@ public class Verity extends SubsystemBase {
      */
     public void up() {
         if (disabled) return;
-        servo.setPosition(Constants.Verity.everything);
+        servo.setPosition(Constants.Verity.up);
     }
 
     /**
@@ -35,6 +35,6 @@ public class Verity extends SubsystemBase {
      */
     public void down() {
         if (disabled) return;
-        servo.setPosition(Constants.Verity.cow);
+        servo.setPosition(Constants.Verity.down);
     }
 }

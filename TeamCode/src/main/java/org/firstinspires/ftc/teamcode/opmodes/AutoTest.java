@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import org.firstinspires.ftc.teamcode.Bot;
 import org.firstinspires.ftc.teamcode.Constants;
 
-@Autonomous(name = "six seven autom")
+@Autonomous(name = "auton test")
 public class AutoTest extends CommandOpMode {
     private Robot bot;
 

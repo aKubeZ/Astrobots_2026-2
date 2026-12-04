@@ -44,8 +44,7 @@ public class BotContainer {
     public BotContainer(Bot.Config config) {
         this.config = config;
         logger.schedule();
-        setDefaultCommands();
-        configBindings();
+        bindCommands();
     }
 
     boolean shooterOn = false;
@@ -54,7 +53,7 @@ public class BotContainer {
      * Sets the commands that are run by default
      * for a subsystem when no other command is running.
      */
-    private void setDefaultCommands() {
+    private void bindCommands() {
         logger.addEntry("elapsed time", BotContainer::timestamp);
         drivetrain.resetZeroPowerBehavior();
 
@@ -69,6 +68,10 @@ public class BotContainer {
                 logger.addEntry("x", () -> localizer.getPose().x);
                 logger.addEntry("y", () -> localizer.getPose().y);
                 logger.addEntry("h", () -> localizer.getPose().heading);
+
+                pilot.getGamepadButton(GamepadKeys.Button.A).whenPressed(
+                        () -> localizer.resetPose(new Pose(0, 0, 0))
+                );
             } // overflow!
             case TELE: {
                 // set drivetrain stuff for teleop
@@ -100,6 +103,12 @@ public class BotContainer {
                                 : shooterOn ? Constants.shooterRPM : 0
                 ));
 
+                // verity
+                pilot.getGamepadButton(GamepadKeys.Button.DPAD_UP)
+                        .whenPressed(new InstantCommand(verity::up));
+                pilot.getGamepadButton(GamepadKeys.Button.DPAD_DOWN)
+                        .whenPressed(new InstantCommand(verity::down));
+
                 // logger
                 logger.addEntry("shooter rpm", shooter::getRPM);
             } break;
@@ -129,29 +138,6 @@ public class BotContainer {
             } break;
             case CUSTOM: {
 
-            } break;
-        }
-    }
-
-    /**
-     * Configures the commands that run when a button or trigger is pressed.
-     */
-    private void configBindings() {
-        switch (config) {
-            case LOCALIZED_TELE: {
-                pilot.getGamepadButton(GamepadKeys.Button.B).whenActive(
-                        () -> gyroscope.setCurrentHeading(0)
-                );
-
-                pilot.getGamepadButton(GamepadKeys.Button.A).whenActive(
-                        () -> localizer.resetPose(new Pose(0, 0, 0))
-                );
-            } // overflow!
-            case TELE: {
-                pilot.getGamepadButton(GamepadKeys.Button.DPAD_UP)
-                        .whenPressed(new InstantCommand(verity::up));
-                pilot.getGamepadButton(GamepadKeys.Button.DPAD_DOWN)
-                        .whenPressed(new InstantCommand(verity::down));
             } break;
         }
     }
