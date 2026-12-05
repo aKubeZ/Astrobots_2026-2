@@ -15,6 +15,7 @@ public class Constants {
     public static double shooterRPM = 1420; // wha the ffff is a feed
     public static PIDData shooterPID = new PIDData(0.01, 0, 0);
     public static double intakePower = -1;
+    public static double indexPower = -0.5;
     public static Logger logger;
 
     /**
@@ -31,7 +32,8 @@ public class Constants {
         public static boolean drivetrain = true;
         public static boolean intake = true;
         public static boolean verity = true;
-        public static boolean shooter = false;
+        public static boolean shooter = true;
+        public static boolean indexer = true;
     }
 
     public static class Verity {

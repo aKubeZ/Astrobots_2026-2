@@ -35,6 +35,7 @@ public class BotContainer {
     private final Shooter shooter = Shooter.getInstance();
     private final Intake intake = Intake.getInstance();
     private final Verity verity = Verity.getInstance();
+    private final Indexer indexer = Indexer.getInstance();
     private final Gyroscope gyroscope = Gyroscope.getInstance();
 
     // others
@@ -50,8 +51,7 @@ public class BotContainer {
     boolean shooterOn = false;
 
     /**
-     * Sets the commands that are run by default
-     * for a subsystem when no other command is running.
+     * Binds commands to keys
      */
     private void bindCommands() {
         logger.addEntry("elapsed time", BotContainer::timestamp);
@@ -89,6 +89,14 @@ public class BotContainer {
                         () -> Constants.intakePower * (
                                 copilot.getTrigger(GamepadKeys.Trigger.RIGHT_TRIGGER)
                                 - copilot.getTrigger(GamepadKeys.Trigger.LEFT_TRIGGER)
+                        )
+                ));
+
+                // indexer
+                indexer.setDefaultCommand(new Index(
+                        () -> Constants.indexPower * (
+                                (copilot.getButton(GamepadKeys.Button.Y) ? 1 : 0)
+                                - (copilot.getButton(GamepadKeys.Button.X) ? 1 : 0)
                         )
                 ));
 
