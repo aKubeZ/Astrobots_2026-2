@@ -12,10 +12,10 @@ public class Constants {
     public static Telemetry telemetry = null;
     public static GamepadEx pilot = null;
     public static GamepadEx copilot = null;
-    public static double shooterRPM = 1420; // wha the ffff is a feed
+    public static double shooterRPM = 1270; // wha the ffff is a feed
     public static PIDData shooterPID = new PIDData(0.01, 0, 0);
     public static double intakePower = -1;
-    public static double indexPower = -0.5;
+    public static double indexPower = -1;
     public static Logger logger;
 
     /**
@@ -52,15 +52,15 @@ public class Constants {
         public static double turnSpeed = 6;
 
         public static class Coeffs {
-            public static double flY = -1;
+            public static double flY = 1;
             public static double frY = -1;
             public static double blY = 1;
             public static double brY = 1;
-            public static double flX = -1;
+            public static double flX = 1;
             public static double frX = 1;
             public static double blX = -1;
             public static double brX = 1;
-            public static double flRot = 1;
+            public static double flRot = -1;
             public static double frRot = -1;
             public static double blRot = -1;
             public static double brRot = 1;
