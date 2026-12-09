@@ -31,8 +31,7 @@ public class ShootPID extends CommandBase {
         if (rpmSupplier.getAsDouble() == 0){
             shooter.brake();
             pidController.resetIntegral();
-        }
-        else shooter.run(pidController.update(
+        } else shooter.run(pidController.update(
                 rpmSupplier.getAsDouble(),
                 shooter.getRPM(),
                 BotContainer.timestamp()
