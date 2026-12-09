@@ -28,7 +28,7 @@ public class ShootPID extends CommandBase {
             return;
         }
 
-        if (rpmSupplier.getAsDouble() == 0){
+        if (rpmSupplier.getAsDouble() == 0) {
             shooter.brake();
             pidController.resetIntegral();
         }

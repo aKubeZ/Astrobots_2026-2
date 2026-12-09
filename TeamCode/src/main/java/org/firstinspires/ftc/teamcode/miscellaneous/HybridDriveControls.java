@@ -121,7 +121,7 @@ public class HybridDriveControls {
 
     public double turn() {
         if (!spinning || gyroscopeCalibrating || deltaT == 0) return 0;
-        return movementScale * Constants.Drive.turnSpeed * -pilot.getRightX();
+        return movementScale * -pilot.getRightX();
     }
 
 //    public boolean sustainHeading() {

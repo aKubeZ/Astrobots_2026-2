@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.arcrobotics.ftclib.command.SubsystemBase;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.teamcode.Constants;
 
@@ -25,8 +26,10 @@ public class Shooter extends SubsystemBase {
     }
 
     public void run(double power) {
+        double voltageComp = 12 / Constants.hardwareMap.get(VoltageSensor.class,"Control Hub").getVoltage();
+
         if (disabled) return;
-        motor.setPower(power);
+        motor.setPower(power*voltageComp);
     }
 
     public void brake() {
@@ -38,4 +41,6 @@ public class Shooter extends SubsystemBase {
         if (disabled) return 0;
         return motor.getVelocity();
     }
+    //do this next time you need to log something
+    //public void periodic(){}
 }
