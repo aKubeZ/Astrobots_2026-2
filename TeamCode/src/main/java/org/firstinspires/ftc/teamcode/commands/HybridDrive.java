@@ -11,6 +11,7 @@ import org.firstinspires.ftc.teamcode.miscellaneous.Gyroscope;
 
 import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;
+import java.util.function.Supplier;
 
 /**
  * A command that drives the robot using double suppliers
@@ -23,22 +24,20 @@ public class HybridDrive extends CommandBase {
     private final DoubleSupplier ySupplier;
     private final DoubleSupplier headingSupplier;
     private final DoubleSupplier turnSupplier;
-    private final BooleanSupplier usingHPSupplier;
+    private final Supplier<HybridDriveControls.Mode> modeSupplier;
 
     private Runnable updateControls = () -> {};
     private final PIDController headingPID = new PIDController(Constants.Drive.headingPID, true);
     private double previousTimestamp = -1;
-    private double desiredHeading = 0;
     private HybridDriveControls controls;
 
     /**
      *
      */
     public HybridDrive(HybridDriveControls controls) {
-        this(controls::x, controls::y, controls::heading, controls::turn, controls::usingHP);
+        this(controls::x, controls::y, controls::heading, controls::turn, controls::mode);
         this.controls = controls;
         updateControls = controls::update;
-        gyroscope.setCalibrationListener(() -> setDesiredHeading(gyroscope.getHeading()));
     }
 
     /**
@@ -47,32 +46,27 @@ public class HybridDrive extends CommandBase {
      * @param ySupplier supplies the input that moves the robot back and forth
      * @param headingSupplier supplies the value that sets the robot heading
      * @param turnSupplier directly modifies the desired heading
-     * @param usingHPSupplier if false then the desired heading becomes the current heading
+     * @param modeSupplier if false then the desired heading becomes the current heading
      */
     public HybridDrive(
             DoubleSupplier xSupplier,
             DoubleSupplier ySupplier,
             DoubleSupplier headingSupplier,
             DoubleSupplier turnSupplier,
-            BooleanSupplier usingHPSupplier
+            Supplier<HybridDriveControls.Mode> modeSupplier
     ) {
         this.xSupplier = xSupplier;
         this.ySupplier = ySupplier;
         this.headingSupplier = headingSupplier;
         this.turnSupplier = turnSupplier;
-        this.usingHPSupplier = usingHPSupplier;
+        this.modeSupplier = modeSupplier;
 
         addRequirements(drivetrain);
-    }
-
-    public void setDesiredHeading(double heading) {
-        desiredHeading = heading;
     }
 
     @Override
     public void initialize() {
         // make sure the robot doenst spin on start
-        setDesiredHeading(gyroscope.getHeading());
         previousTimestamp = BotContainer.timestamp();
     }
 
@@ -89,47 +83,37 @@ public class HybridDrive extends CommandBase {
         // if both suppliers are null do nothing
         double driveRot;
         double heading = gyroscope.getHeading();
-        if (!usingHPSupplier.getAsBoolean()) {
-            headingPID.update(
-                    heading,
-                    heading,
-                    deltaT
-            );
-            headingPID.resetIntegral();
-            driveRot = turnSupplier.getAsDouble();
-        } else if (headingSupplier.getAsDouble() != 67) {
-            double desiredHeading = headingSupplier.getAsDouble();
-            driveRot = headingPID.update(
-                    desiredHeading,
-                    heading,
-                    deltaT
-            );
-        } else {
-            headingPID.update(
-                    heading,
-                    heading,
-                    deltaT
-            );
-            headingPID.resetIntegral();
-            driveRot = 0;
+        switch (modeSupplier.get()) {
+            case NONE: {
+                headingPID.update(
+                        heading,
+                        heading,
+                        deltaT
+                );
+                headingPID.resetIntegral();
+                driveRot = 0;
+            } break;
+            case TURNING: {
+                headingPID.update(
+                        heading,
+                        heading,
+                        deltaT
+                );
+                headingPID.resetIntegral();
+                driveRot = turnSupplier.getAsDouble();
+            } break;
+            case HEADING: {
+                double desiredHeading = headingSupplier.getAsDouble();
+                driveRot = headingPID.update(
+                        desiredHeading,
+                        heading,
+                        deltaT
+                );
+            } break;
+            default: {
+                driveRot = 0;
+            }
         }
-//        double desiredHeading = headingSupplier.getAsDouble();
-//        double desiredTurn = turnSupplier.getAsDouble();
-//        boolean spinStick = Math.hypot(desiredSin, desiredCos) > 0.8;
-//        boolean freeHeading = !sustainHeadingSupplier.getAsBoolean();
-//
-//        if (spinStick) // - PI/2 because atan2(0, 1) = 0 but like it should be -PI/2 because (0,1) is east.
-//            desiredHeading = Math.atan2(desiredSin, desiredCos) - Math.PI / 2;
-//        else if (desiredTurn != 0)
-//            desiredHeading = Constants.boundCyclic(desiredHeading + desiredTurn, -Math.PI);
-//        else if (freeHeading)
-//            desiredHeading = currentHeading;
-//
-//        double driveRot = headingPID.update(
-//                desiredHeading,
-//                currentHeading,
-//                deltaT
-//        );
 
         x = xSupplier.getAsDouble();
         y = ySupplier.getAsDouble();

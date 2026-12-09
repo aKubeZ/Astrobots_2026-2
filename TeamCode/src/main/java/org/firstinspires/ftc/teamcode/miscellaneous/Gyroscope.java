@@ -41,16 +41,6 @@ public class Gyroscope {
     }
 
     /**
-     * This sets the runnable that runs every time setCurrentHeading is called after
-     * the heading is set. This is used to reset HybridDrive's desired heading when
-     * the gyroscope offset changes.
-     * @param runnable the runnable that runs when the heading offset changes.
-     */
-    public void setCalibrationListener(Runnable runnable) {
-        calibrationListener = runnable;
-    }
-
-    /**
      * Returns the heading of the gyroscope, offset with the set value.
      * By standard, a heading of 0 should mean the robot is facing forwards,
      * and an increase in heading (except when it wraps)

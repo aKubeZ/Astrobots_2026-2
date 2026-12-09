@@ -26,7 +26,7 @@ public class Shooter extends SubsystemBase {
 
     public void run(double power) {
         if (disabled) return;
-        motor.setPower(power);
+        motor.setPower(Constants.voltageComp(power));
     }
 
     public void brake() {

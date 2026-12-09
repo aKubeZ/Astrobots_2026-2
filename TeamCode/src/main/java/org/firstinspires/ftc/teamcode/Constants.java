@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.commands.Logger;
@@ -27,6 +28,16 @@ public class Constants {
         return angle - difference * 2 * Math.PI; // this works somehow
     }
 
+    public static double clamp(double x, double lowerBound, double upperBound) {
+        if (x <= lowerBound) return lowerBound;
+        if (x >= upperBound) return upperBound;
+        return x;
+    }
+
+    public static double voltageComp(double input) {
+        VoltageSensor sensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
+        return clamp(12 * input / sensor.getVoltage(), -1, 1);
+    }
 
     public static class Subsystems {
         public static boolean drivetrain = true;

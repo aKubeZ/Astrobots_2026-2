@@ -107,15 +107,10 @@ public class HybridDriveControls {
         return -pilot.getRightY();
     }
 
-    /**
-     * if heading = 67 then it doesnt do anything.
-     */
     public double heading() {
         if (spinning || gyroscopeCalibrating) return 67;
         double sin = sin();
         double cos = cos();
-        double norm = Math.hypot(sin, cos);
-        if (norm < 0.8) return 67;
         return Math.atan2(sin, cos) - Math.PI / 2;
     }
 
@@ -124,12 +119,16 @@ public class HybridDriveControls {
         return movementScale * Constants.Drive.turnSpeed * -pilot.getRightX();
     }
 
-//    public boolean sustainHeading() {
-//        if (spinning || gyroscopeCalibrating) return false;
-//        // spinning because i think we want the robot to stop spinning when we stop our stick
-//        return !pilot.getGamepadButton(GamepadKeys.Button.LEFT_STICK_BUTTON).get();
-//    }
-    public boolean usingHP() {
-        return !spinning;
+    public enum Mode {
+        NONE,
+        TURNING,
+        HEADING
+    }
+
+    public Mode mode() {
+        return spinning ? Mode.TURNING
+                : Math.hypot(sin(), cos()) > 0.8
+                ? Mode.HEADING
+                : Mode.NONE;
     }
 }

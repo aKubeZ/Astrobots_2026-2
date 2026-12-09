@@ -93,26 +93,26 @@ public class Drivetrain extends SubsystemBase {
     public void driveRobotCentric(double x, double y, double rot) {
         if (disabled) return;
         double denominator = Math.max(Math.abs(y) + Math.abs(x) + Math.abs(rot), 1);
-        motorFL.setPower((
+        motorFL.setPower(Constants.voltageComp((
                 Constants.Drive.Coeffs.flY * y
                 + Constants.Drive.Coeffs.flX * x
                 + Constants.Drive.Coeffs.flRot * rot
-        ) / denominator);
-        motorFR.setPower((
+        ) / denominator));
+        motorFR.setPower(Constants.voltageComp((
                 Constants.Drive.Coeffs.frY * y
                         + Constants.Drive.Coeffs.frX * x
                         + Constants.Drive.Coeffs.frRot * rot
-        ) / denominator);
-        motorBL.setPower((
+        ) / denominator));
+        motorBL.setPower(Constants.voltageComp((
                 Constants.Drive.Coeffs.blY * y
                         + Constants.Drive.Coeffs.blX * x
                         + Constants.Drive.Coeffs.blRot * rot
-        ) / denominator);
-        motorBR.setPower((
+        ) / denominator));
+        motorBR.setPower(Constants.voltageComp((
                 Constants.Drive.Coeffs.brY * y
                         + Constants.Drive.Coeffs.brX * x
                         + Constants.Drive.Coeffs.brRot * rot
-        ) / denominator);
+        ) / denominator));
     }
 
      /**
@@ -166,22 +166,22 @@ public class Drivetrain extends SubsystemBase {
 
     public void setFLPower(double power) {
         if (disabled) return;
-        motorFL.setPower(power);
+        motorFL.setPower(Constants.voltageComp(power));
     }
 
     public void setFRPower(double power) {
         if (disabled) return;
-        motorFR.setPower(power);
+        motorFR.setPower(Constants.voltageComp(power));
     }
 
     public void setBLPower(double power) {
         if (disabled) return;
-        motorBL.setPower(power);
+        motorBL.setPower(Constants.voltageComp(power));
     }
 
     public void setBRPower(double power) {
         if (disabled) return;
-        motorBR.setPower(power);
+        motorBR.setPower(Constants.voltageComp(power));
     }
 
     /**
