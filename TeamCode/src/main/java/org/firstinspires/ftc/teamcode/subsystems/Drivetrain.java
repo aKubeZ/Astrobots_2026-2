@@ -92,23 +92,29 @@ public class Drivetrain extends SubsystemBase {
      */
     public void driveRobotCentric(double x, double y, double rot) {
         if (disabled) return;
-        double denominator = Math.max(Math.abs(y) + Math.abs(x) + Math.abs(rot), 1);
-        motorFL.setPower(Constants.voltageComp((
+
+        double denominator = Math.abs(y) + Math.abs(x) + Math.abs(rot); // if this works
+        double magnitude = Math.hypot(x, y);
+        x /= magnitude;
+        y /= magnitude;
+
+//        double denominator = Math.max(Math.abs(y) + Math.abs(x) + Math.abs(rot), 1);
+        motorFL.setPower(Constants.voltageComp(magnitude * (
                 Constants.Drive.Coeffs.flY * y
                 + Constants.Drive.Coeffs.flX * x
                 + Constants.Drive.Coeffs.flRot * rot
         ) / denominator));
-        motorFR.setPower(Constants.voltageComp((
+        motorFR.setPower(Constants.voltageComp(magnitude * (
                 Constants.Drive.Coeffs.frY * y
                         + Constants.Drive.Coeffs.frX * x
                         + Constants.Drive.Coeffs.frRot * rot
         ) / denominator));
-        motorBL.setPower(Constants.voltageComp((
+        motorBL.setPower(Constants.voltageComp(magnitude * (
                 Constants.Drive.Coeffs.blY * y
                         + Constants.Drive.Coeffs.blX * x
                         + Constants.Drive.Coeffs.blRot * rot
         ) / denominator));
-        motorBR.setPower(Constants.voltageComp((
+        motorBR.setPower(Constants.voltageComp(magnitude * (
                 Constants.Drive.Coeffs.brY * y
                         + Constants.Drive.Coeffs.brX * x
                         + Constants.Drive.Coeffs.brRot * rot
