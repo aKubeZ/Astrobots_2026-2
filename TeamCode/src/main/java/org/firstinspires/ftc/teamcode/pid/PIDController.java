@@ -11,6 +11,7 @@ public class PIDController {
     private final double kP;
     private final double kI;
     private final double kD;
+    private final double kV;
     private final boolean cyclic;
 
     // values
@@ -28,6 +29,7 @@ public class PIDController {
         this.kP = pidData.kP;
         this.kI = pidData.kI;
         this.kD = pidData.kD;
+        this.kV = pidData.kV;
         this.cyclic = cyclic;
     }
 
@@ -51,7 +53,7 @@ public class PIDController {
         integral += error * deltaT;
 
         previousError = error;
-        return kP * error + kI * integral + kD * derivative;
+        return kV * desiredOutput + kP * error + kI * integral + kD * derivative;
     }
 
     /**

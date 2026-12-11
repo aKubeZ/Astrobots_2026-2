@@ -14,7 +14,7 @@ public class Constants {
     public static GamepadEx pilot = null;
     public static GamepadEx copilot = null;
     public static double shooterRPM = 1320; // wha the ffff is a feed
-    public static PIDData shooterPID = new PIDData(0.01, 0, -0.01);
+    public static PIDData shooterPID = new PIDData(0.01, 0, -0.01, 0);
     public static double intakePower = -1;
     public static double indexPower = -1;
     public static Logger logger;
