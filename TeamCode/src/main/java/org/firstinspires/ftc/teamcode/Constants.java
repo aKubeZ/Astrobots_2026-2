@@ -13,8 +13,8 @@ public class Constants {
     public static Telemetry telemetry = null;
     public static GamepadEx pilot = null;
     public static GamepadEx copilot = null;
-    public static double shooterRPM = 1270; // wha the ffff is a feed
-    public static PIDData shooterPID = new PIDData(0.01, 0, 0);
+    public static double shooterRPM = 1320; // wha the ffff is a feed
+    public static PIDData shooterPID = new PIDData(0.01, 0, -0.01);
     public static double intakePower = -1;
     public static double indexPower = -1;
     public static Logger logger;
@@ -39,6 +39,10 @@ public class Constants {
         return clamp(12 * input / sensor.getVoltage(), -1, 1);
     }
 
+    public static double scaleQuad(double input) {
+        return (input > 0) ? input * input : -input * input;
+    }
+
     public static class Subsystems {
         public static boolean drivetrain = true;
         public static boolean intake = true;
@@ -60,7 +64,7 @@ public class Constants {
         // a bang bang would be fine for this but im lazy
         public static PIDData headingPID = new PIDData(0.67, 0, 0);
         public static double teleStartHeading = Math.PI / 2;
-        public static double turnSpeed = 6;
+        public static double turnSpeed = 0.75;
 
         public static class Coeffs {
             public static double flY = 1;

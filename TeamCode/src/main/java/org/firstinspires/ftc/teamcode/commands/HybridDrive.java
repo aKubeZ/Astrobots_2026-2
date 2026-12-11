@@ -45,8 +45,8 @@ public class HybridDrive extends CommandBase {
      * @param xSupplier supplies the input that strafes the robot
      * @param ySupplier supplies the input that moves the robot back and forth
      * @param headingSupplier supplies the value that sets the robot heading
-     * @param turnSupplier directly modifies the desired heading
-     * @param modeSupplier if false then the desired heading becomes the current heading
+     * @param turnSupplier directly turns the robot
+     * @param modeSupplier if using headingSupplier or turnSupplier
      */
     public HybridDrive(
             DoubleSupplier xSupplier,

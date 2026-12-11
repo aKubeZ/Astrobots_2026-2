@@ -5,38 +5,6 @@ import com.arcrobotics.ftclib.gamepad.GamepadKeys;
 import org.firstinspires.ftc.teamcode.BotContainer;
 import org.firstinspires.ftc.teamcode.Constants;
 
-/*
- * Drive controls:
- *     copilot BACK, when released, 'resets the gyroscope' using copilot right joystick
- *
- *     pilot left joystick = translational movement
- *         disabled by copilot BACK
- *         pilot RT can lower the magnitude
- *         pilot LT can raise the magnitude for diagonals (?)
- *
- *     pilot right joystick = rotational movement:
- *         disabled by copilot BACK
- *
- *         if pilot LB
- *             where the joystick points is where the robot points to
- *             e.g., joystick right = robot points to right
- *             pilot RT CAN'T lower the magnitude (how would that even work)
- *         if not pilot LB
- *             joystick right = spin right;
- *             joystick left = spin left
- *             pilot RT can lower the magnitude
- *             pilot LT can raise the magnitude
- *
- *         if pilot RB
- *             the robot does not try to maintain its orientation,
- *             i.e., when joystick released, the robot continues 'drifting' rotationally,
- *             and if the robot is forced against a wall, the robot aligns itself with the wall
- *         if not pilot RB
- *             the robot tries to maintain its orientation,
- *             i.e., when joystick released, the robot does not 'drift' rotationally,
- *             and if the robot is forced against a wall, the robot does not align itself with the wall
- */
-
 /**
  * Manages the controls for the DriveHeadingPID class
  * Using DoubleSuppliers for everything is honestly fun
@@ -89,12 +57,12 @@ public class HybridDriveControls {
 
     public double x() {
         if (gyroscopeCalibrating) return 0;
-        return movementScale * pilot.getLeftX();
+        return movementScale * Constants.scaleQuad(pilot.getLeftX());
     }
 
     public double y() {
         if (gyroscopeCalibrating) return 0;
-        return movementScale * pilot.getLeftY();
+        return movementScale * Constants.scaleQuad(pilot.getLeftY());
     }
 
     public double cos() {
@@ -116,7 +84,7 @@ public class HybridDriveControls {
 
     public double turn() {
         if (!spinning || gyroscopeCalibrating || deltaT == 0) return 0;
-        return movementScale * Constants.Drive.turnSpeed * -pilot.getRightX();
+        return movementScale * Constants.Drive.turnSpeed * Constants.scaleQuad(-pilot.getRightX());
     }
 
     public enum Mode {
