@@ -24,6 +24,9 @@ public class PathTracer {
 
     private double timeOffset ;
     private double previousTimestamp;
+    private double desX = 0;
+    private double desY = 0;
+    private double desR = 0;
 
     /**
      * Create a path tracer.
@@ -46,9 +49,6 @@ public class PathTracer {
         timeOffset = BotContainer.timestamp();
     }
 
-    double desX = 0;
-    double desY = 0;
-    double desR = 0;
     /**
      * Traces the path!
      */
