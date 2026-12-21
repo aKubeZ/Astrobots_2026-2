@@ -82,16 +82,20 @@ public class Constants {
         }
     }
 
-    public static class Localizer {
-        public final static double freeInchesPerTickFL = 0.0223371251293;
-        public final static double deadInchesPerTickFL = 0.0591497227357;
-        public final static double freeInchesPerTickFR = 0.0231288146482;
-        public final static double deadInchesPerTickFR = 0.0591497227357;
-        public final static double freeInchesPerTickBL = 0.0230991337825;
-        public final static double deadInchesPerTickBL = 0.0591497227357;
-        public final static double freeInchesPerTickBR = 0.0226130653266;
-        public final static double deadInchesPerTickBR = 0.0591497227357;
-        public final static double localizeYScale = 0.972972972972;
-        public final static double localizeXScale = 0.944262295082;
+    public static class Odometry {
+        /*
+        For some reason the pod that tracks front & back is labeled X,
+        and the pod that tracks left & right is labeled Y,
+        so I'm just gonna use "forward" and "strafe",
+        because I, for the love of god, can't keep track of things.
+         */
+
+        // how leftwards the forward pod is in inches (left is positive; right negative).
+        public static double forwardPodOffset = 0;
+
+        // how forwards the strafe pod is in inches (forwards is positive; backwards negative).
+        public static double strafePodOffset = 0;
+
+
     }
 }

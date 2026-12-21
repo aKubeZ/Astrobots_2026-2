@@ -6,12 +6,13 @@ import com.arcrobotics.ftclib.gamepad.GamepadEx;
 import com.arcrobotics.ftclib.gamepad.GamepadKeys;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.autonomous.Localizer;
-import org.firstinspires.ftc.teamcode.autonomous.Pose;
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.commands.Logger;
 
 import org.firstinspires.ftc.teamcode.miscellaneous.HybridDriveControls;
 import org.firstinspires.ftc.teamcode.miscellaneous.Gyroscope;
+import org.firstinspires.ftc.teamcode.miscellaneous.Odometry;
 import org.firstinspires.ftc.teamcode.subsystems.*;
 import org.firstinspires.ftc.teamcode.commands.*;
 
@@ -40,7 +41,7 @@ public class BotContainer {
 
     // others
     private final Bot.Config config;
-    private final Localizer localizer = Localizer.getInstance();
+    private final Odometry odometry = Odometry.getInstance();
 
     public BotContainer(Bot.Config config) {
         this.config = config;
@@ -59,19 +60,17 @@ public class BotContainer {
 
         switch (config) {
             case AUTO: {
-                logger.addEntry("x", () -> localizer.getPose().x);
-                logger.addEntry("y", () -> localizer.getPose().y);
-                logger.addEntry("h", () -> localizer.getPose().heading);
+                logger.addEntry("x", () -> odometry.getPose().getX(DistanceUnit.INCH));
+                logger.addEntry("y", () -> odometry.getPose().getY(DistanceUnit.INCH));
+                logger.addEntry("h", () -> odometry.getPose().getHeading(AngleUnit.RADIANS));
             } break;
             case LOCALIZED_TELE: {
-                new TestLocalizer().schedule(); // actually yk localize
-                logger.addEntry("x", () -> localizer.getPose().x);
-                logger.addEntry("y", () -> localizer.getPose().y);
-                logger.addEntry("h", () -> localizer.getPose().heading);
+                new RunOdometry().schedule(); // actually yk localize
+                logger.addEntry("x", () -> odometry.getPose().getX(DistanceUnit.INCH));
+                logger.addEntry("y", () -> odometry.getPose().getY(DistanceUnit.INCH));
+                logger.addEntry("h", () -> odometry.getPose().getHeading(AngleUnit.RADIANS));
 
-                pilot.getGamepadButton(GamepadKeys.Button.A).whenPressed(
-                        () -> localizer.resetPose(new Pose(0, 0, 0))
-                );
+                pilot.getGamepadButton(GamepadKeys.Button.A).whenPressed(odometry::reset);
             } // overflow!
             case TELE: {
                 // set drivetrain stuff for teleop
@@ -154,13 +153,14 @@ public class BotContainer {
      * Returns the auto command.
      */
     public Command getAutonomousCommand() {
-        switch (config) { // for different autons
-            case AUTO:
-                return new MainAuto();
-            case AUTO_TEST:
-                return new AutoTest();
-            default:
-                return new InstantCommand();
-        }
+//        switch (config) { // for different autons
+//            case AUTO:
+//                return new MainAuto();
+//            case AUTO_TEST:
+//                return new AutoTest();
+//            default:
+//                return new InstantCommand();
+//        }
+        return new InstantCommand();
     }
 }
