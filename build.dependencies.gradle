@@ -4,6 +4,9 @@ repositories {
 
     // remove this if gradle dies
     maven { url = 'https://maven.brott.dev/' }
+
+    // pedro pedro pedro
+    maven { url = 'https://repo.dairy.foundation/releases/'}
 }
 
 dependencies {
@@ -20,4 +23,8 @@ dependencies {
 
     // remove this if gradle dies
     implementation 'com.acmerobotics.dashboard:dashboard:0.6.0'
+
+    // pedro pedro pedro
+    implementation 'com.pedropathing:revhub:3.0.2'
+    implementation 'com.pedropathing:tuning:1.0.0'
 }

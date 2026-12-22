@@ -8,6 +8,17 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.commands.Logger;
 import org.firstinspires.ftc.teamcode.pid.PIDData;
 
+/*
+    lwk I'm just here to set some standards:
+    - Units are ALWAYS inch & rad
+    - 0 rad means facing away from the drivers
+    - + rad means counter-clockwise
+    - (0, 0) means frontmost & leftmost
+      - not necessarily (0, 0), but the lowest of the values
+    - + x means rightwards
+    - + y means away from the drivers
+ */
+
 public class Constants {
     public static HardwareMap hardwareMap = null;
     public static Telemetry telemetry = null;
